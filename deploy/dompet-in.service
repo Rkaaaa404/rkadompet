@@ -1,0 +1,27 @@
+[Unit]
+Description=dompet-in personal finance web app
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dompet
+Group=dompet
+WorkingDirectory=/opt/dompet-in
+EnvironmentFile=/etc/dompet-in.env
+Environment=NODE_ENV=production
+Environment=PORT=8795
+Environment=HOSTNAME=127.0.0.1
+ExecStart=/usr/local/bin/node /opt/dompet-in/node_modules/next/dist/bin/next start -H 127.0.0.1 -p 8795
+Restart=on-failure
+RestartSec=5
+MemoryMax=768M
+CPUQuota=100%
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/dompet-in /opt/dompet-in/.next/cache
+
+[Install]
+WantedBy=multi-user.target

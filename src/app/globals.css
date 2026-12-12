@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("../fonts/nunito-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("../fonts/nunito-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/barlow-condensed-600-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/barlow-condensed-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/barlow-condensed-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/barlow-condensed-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  /* Paper & ink surfaces */
+  --color-paper: #F6F1E5;
+  --color-card: #FFFDF8;
+  --color-rule: #E6DDC8;
+  --color-ink: #22202B;
+  --color-mute: #77705F;
+  --color-faint: #BDB49F;
+
+  /* Navy shell */
+  --color-navy: #1F2A5C;
+  --color-navy-2: #2A3672;
+  --color-on-navy: #AEB6DA;
+  /* Money flow source bar: navy on paper, light slate on dark paper */
+  --color-flow-source: #1F2A5C;
+
+  /* Accents */
+  --color-violet: #5B3FD9;
+  --color-violet-tint: #DDD5FB;
+  --color-on-violet: #FFFFFF;
+  --color-sun: #FFD54A;
+  --color-sun-tint: #FFF0BD;
+  --color-sun-ink: #7A5A00;
+  --color-on-sun: #22202B;
+  --color-slate: #56608F;
+  --color-slate-tint: #DCDFEC;
+  --color-slate-light: #A9AFCC;
+
+  /* Stamp statuses */
+  --color-hemat: #1E9E68;
+  --color-hemat-tint: #CDEEDD;
+  --color-hemat-ink: #13784D;
+  --color-pas: #E39A0B;
+  --color-pas-ink: #8F5B00;
+  --color-jebol: #E2462B;
+  --color-jebol-ink: #B8311D;
+
+  /* Stamp inks on navy */
+  --color-hemat-light: #6EE0A8;
+  --color-pas-light: #FFC24A;
+  --color-jebol-light: #FF8A73;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-stamp: "Barlow Condensed", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+/* Keep dark tokens identical between :root[data-theme="dark"] and the media query block below. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Paper & ink surfaces */
+  --color-paper: #15141B;
+  --color-card: #1E1C25;
+  --color-rule: #353241;
+  --color-ink: #EFEADF;
+  --color-mute: #A39C8B;
+  --color-faint: #6A6458;
+
+  /* Navy shell */
+  --color-navy: #1C2556;
+  --color-navy-2: #283376;
+  --color-on-navy: #AEB6DA;
+  --color-flow-source: #A9AFCC;
+
+  /* Accents */
+  --color-violet: #9A88FF;
+  --color-violet-tint: #2E2856;
+  --color-on-violet: #1A1340;
+  --color-sun: #FFD54A;
+  --color-sun-tint: #3B321A;
+  --color-sun-ink: #F5CB52;
+  --color-slate: #8D96C2;
+  --color-slate-tint: #272A3E;
+  --color-slate-light: #A9AFCC;
+
+  /* Stamp statuses */
+  --color-hemat: #2FB97C;
+  --color-hemat-tint: #163829;
+  --color-hemat-ink: #5ED6A0;
+  --color-pas: #EAA22A;
+  --color-pas-ink: #F3BF5C;
+  --color-jebol: #F05A3E;
+  --color-jebol-ink: #FF8B75;
+
+  /* Stamp inks on navy */
+  --color-hemat-light: #6EE0A8;
+  --color-pas-light: #FFC24A;
+  --color-jebol-light: #FF8A73;
+}
+
+/* Keep dark tokens identical between this media query block and :root[data-theme="dark"] above. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    /* Paper & ink surfaces */
+    --color-paper: #15141B;
+    --color-card: #1E1C25;
+    --color-rule: #353241;
+    --color-ink: #EFEADF;
+    --color-mute: #A39C8B;
+    --color-faint: #6A6458;
+
+    /* Navy shell */
+    --color-navy: #1C2556;
+    --color-navy-2: #283376;
+    --color-on-navy: #AEB6DA;
+    --color-flow-source: #A9AFCC;
+
+    /* Accents */
+    --color-violet: #9A88FF;
+    --color-violet-tint: #2E2856;
+    --color-on-violet: #1A1340;
+    --color-sun: #FFD54A;
+    --color-sun-tint: #3B321A;
+    --color-sun-ink: #F5CB52;
+    --color-slate: #8D96C2;
+    --color-slate-tint: #272A3E;
+    --color-slate-light: #A9AFCC;
+
+    /* Stamp statuses */
+    --color-hemat: #2FB97C;
+    --color-hemat-tint: #163829;
+    --color-hemat-ink: #5ED6A0;
+    --color-pas: #EAA22A;
+    --color-pas-ink: #F3BF5C;
+    --color-jebol: #F05A3E;
+    --color-jebol-ink: #FF8B75;
+
+    /* Stamp inks on navy */
+    --color-hemat-light: #6EE0A8;
+    --color-pas-light: #FFC24A;
+    --color-jebol-light: #FF8A73;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-rule) var(--color-paper);
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    accent-color: var(--color-violet);
+    caret-color: var(--color-violet);
+  }
+
+  ::selection {
+    background-color: var(--color-violet-tint);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+}

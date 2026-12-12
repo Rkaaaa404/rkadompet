@@ -1,0 +1,19 @@
+[Unit]
+Description=Encrypted SQLite backup for dompet-in
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=dompet
+Group=dompet
+WorkingDirectory=/opt/dompet-in
+EnvironmentFile=/etc/dompet-in.env
+ExecStart=/usr/local/bin/node /opt/dompet-in/scripts/backup.mjs
+MemoryMax=512M
+CPUQuota=100%
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/dompet-in

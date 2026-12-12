@@ -1,0 +1,23 @@
+# Replace dompet.example.com with your real domain (e.g. {$DOMPET_DOMAIN}).
+# Paste this site block into /etc/caddy/Caddyfile and reload Caddy.
+dompet.example.com {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	request_body {
+		max_size 1MB
+	}
+
+	reverse_proxy 127.0.0.1:8795 {
+		header_up -Cf-Connecting-Ip
+		header_up X-Forwarded-For {remote_host}
+	}
+}
